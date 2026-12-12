@@ -69,6 +69,7 @@ func New(log logger.Interface, opts ...Option) *Server {
 
 func (s *Server) Start() {
 	s.errorGroup.Go(func() error {
+		s.log.Info("httpserver - Start - Starting http server")
 		err := s.App.Listen(net.JoinHostPort(s.host, s.port), fiber.ListenConfig{
 			DisableStartupMessage: true,
 		})
